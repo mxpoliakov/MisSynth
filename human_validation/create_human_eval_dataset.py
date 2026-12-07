@@ -57,7 +57,6 @@ def create_human_eval_dataset(
                     "argument_id": row["id"],
                     "missci_claim": row["missci_claim"],
                     "missci_premise": row["missci_premise"],
-                    "rag_article_excerpt": row["rag_article_excerpt"],
                     "context": synthetic_entry["context"],
                     "fallacy": synthetic_entry["fallacy"],
                     "class": synthetic_entry["class"],

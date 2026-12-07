@@ -2,7 +2,7 @@
 
 An answer is parsed from a ``Fallacy: <class>`` line, else from the first class name in it (a unique
 whole-word prefix of a class name counts), else as ``Other``. Predicted classes outside the gold labels
-become ``unk``, which is included in the macro average, as in MISSCI.
+become ``unk``, which counts only as an error: macro F1 averages over the gold classes.
 """
 
 import glob as globlib
@@ -84,7 +84,7 @@ def score_predictions(prediction_file: str) -> dict:
     predicted = [fallacy_class for fallacy_class, _ in parsed]
     parse_levels = [parse_level for _, parse_level in parsed]
     scored = [p if p in set(gold) else "unk" for p in predicted]
-    report = classification_report(gold, scored, zero_division=0, output_dict=True)
+    report = classification_report(gold, scored, labels=sorted(set(gold)), zero_division=0, output_dict=True)
     return {
         "file": Path(prediction_file).name,
         "n": len(rows),
@@ -126,7 +126,7 @@ def get_mcnemar_test(correct_a: list[bool], correct_b: list[bool]) -> tuple[int,
 def print_per_class(report: dict) -> None:
     print(f"\n{'class':<42} {'P':>6} {'R':>6} {'F1':>6} {'support':>8}")
     for class_name, scores in report.items():
-        if isinstance(scores, dict) and class_name not in ("macro avg", "weighted avg"):
+        if isinstance(scores, dict) and class_name not in ("macro avg", "weighted avg", "micro avg"):
             print(
                 f"{class_name:<42} {scores['precision']:>6.3f} {scores['recall']:>6.3f} "
                 f"{scores['f1-score']:>6.3f} {scores['support']:>8.0f}"

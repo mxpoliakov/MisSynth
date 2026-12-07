@@ -159,8 +159,11 @@ def collect_human_eval_annotations(responses_csv: list[str], model_name: str = "
             count = sum(record["grounded"] == value for record in records.values())
             print(f"  grounded, {choice}: {format_rate(count, n)}")
         print_agreement("class vs generator (generator class ticked)", *map(list, zip(*labels, strict=True)))
+        print_agreement("class vs generator (first tick)", [c[0] for c in classes], [g[0] for g in generator_classes])
         only_ticked = sum(c == g for c, g in zip(classes, generator_classes, strict=True))
         print(f"  only the generator class ticked: {format_rate(only_ticked, n)}")
+        both = sum(record["fallacious"] and a == b for record, (a, b) in zip(records.values(), labels, strict=True))
+        print(f"  fallacious and generator class ticked: {format_rate(both, n)}")
     for first, second in itertools.combinations(by_annotator, 2):
         shared = [item_id for item_id in by_annotator[first] if item_id in by_annotator[second]]
         print(f"annotator {first} vs annotator {second} ({len(shared)} items):")

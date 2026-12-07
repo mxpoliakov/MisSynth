@@ -109,12 +109,13 @@ def convert_logic_to_missci(records: list[dict]) -> list[dict]:
     Each Logic record is a single (text, label) pair.  We adapt it as follows:
 
       - **claim**: the full source article text
-      - **accurate_premise_p0**: the full source article text
+      - **accurate_premise_p0**: "(see full text in claim)"
       - **fallacy_context**: the full source article text
-      - **fallacious_premise**: the full source article text (entire sentence
-        is the fallacious content)
+      - **fallacious_premise**: "(see full text in claim)", since the entire
+        text is the fallacious content
 
-    This matches the adaptation strategy used in create_mafalda_dataset.py.
+    As in create_mafalda_dataset.py, the model sees the full text; a Logic record
+    has no annotated span, so both premises refer to the claim.
     """
     output: list[dict] = []
     skipped_classes: dict[str, int] = {}

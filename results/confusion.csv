@@ -3861,6 +3861,625 @@ all,test,gold-dev-only,fine-tuned,Impossible Expectations,False Dilemma / Affirm
 all,test,gold-dev-only,fine-tuned,Impossible Expectations,False Equivalence,5,0.05556
 all,test,gold-dev-only,fine-tuned,Impossible Expectations,Hasty Generalization,2,0.02222
 all,test,gold-dev-only,fine-tuned,Impossible Expectations,Impossible Expectations,36,0.4
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,Ambiguity,3,0.06818
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,Biased Sample Fallacy,1,0.02273
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,Causal Oversimplification,21,0.4773
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Division/Composition,3,0.06818
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Exclusion,6,0.1364
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,False Dilemma / Affirming the Disjunct,2,0.04545
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,False Equivalence,5,0.1136
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,Hasty Generalization,2,0.04545
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Ambiguity,unk,1,0.02273
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Biased Sample Fallacy,4,0.1081
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Causal Oversimplification,2,0.05405
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Division/Composition,3,0.08108
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Exclusion,24,0.6486
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Dilemma / Affirming the Disjunct,1,0.02703
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Equivalence,1,0.02703
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Hasty Generalization,2,0.05405
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Biased Sample Fallacy,1,0.0137
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Causal Oversimplification,64,0.8767
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Fallacy of Exclusion,6,0.08219
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,False Dilemma / Affirming the Disjunct,1,0.0137
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Impossible Expectations,1,0.0137
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Causal Oversimplification,9,0.2727
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Division/Composition,15,0.4545
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Exclusion,9,0.2727
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Biased Sample Fallacy,2,0.016
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Causal Oversimplification,7,0.056
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Division/Composition,1,0.008
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Exclusion,114,0.912
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,unk,1,0.008
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Causal Oversimplification,6,0.3158
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Fallacy of Exclusion,2,0.1053
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,11,0.5789
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Equivalence,Causal Oversimplification,30,0.3529
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Division/Composition,14,0.1647
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Exclusion,14,0.1647
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Equivalence,False Dilemma / Affirming the Disjunct,3,0.03529
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Equivalence,False Equivalence,22,0.2588
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Equivalence,Hasty Generalization,1,0.01176
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,False Equivalence,unk,1,0.01176
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Biased Sample Fallacy,5,0.1562
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Causal Oversimplification,3,0.09375
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Fallacy of Exclusion,5,0.1562
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Hasty Generalization,18,0.5625
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Hasty Generalization,unk,1,0.03125
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Impossible Expectations,Causal Oversimplification,4,0.6667
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Impossible Expectations,Fallacy of Exclusion,1,0.1667
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,base,Impossible Expectations,False Dilemma / Affirming the Disjunct,1,0.1667
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Ambiguity,32,0.2424
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Biased Sample Fallacy,3,0.02273
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Causal Oversimplification,32,0.2424
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Division/Composition,12,0.09091
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Exclusion,5,0.03788
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Dilemma / Affirming the Disjunct,3,0.02273
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Equivalence,34,0.2576
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Hasty Generalization,3,0.02273
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Impossible Expectations,6,0.04545
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,unk,2,0.01515
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Ambiguity,1,0.009009
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Biased Sample Fallacy,64,0.5766
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Causal Oversimplification,5,0.04505
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Division/Composition,16,0.1441
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Exclusion,2,0.01802
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,False Equivalence,11,0.0991
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Hasty Generalization,8,0.07207
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,unk,4,0.03604
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Ambiguity,2,0.009132
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Biased Sample Fallacy,1,0.004566
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Causal Oversimplification,196,0.895
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Division/Composition,1,0.004566
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Exclusion,8,0.03653
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Dilemma / Affirming the Disjunct,9,0.0411
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Impossible Expectations,2,0.009132
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Causal Oversimplification,22,0.2222
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Fallacy of Division/Composition,61,0.6162
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,False Equivalence,14,0.1414
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,unk,2,0.0202
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Causal Oversimplification,20,0.05333
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Division/Composition,5,0.01333
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Exclusion,343,0.9147
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,3,0.008
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Equivalence,2,0.005333
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,unk,2,0.005333
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Biased Sample Fallacy,1,0.01754
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Causal Oversimplification,3,0.05263
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,48,0.8421
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Equivalence,3,0.05263
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Impossible Expectations,2,0.03509
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Ambiguity,15,0.05882
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Biased Sample Fallacy,10,0.03922
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Causal Oversimplification,26,0.102
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Division/Composition,31,0.1216
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Exclusion,3,0.01176
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,False Dilemma / Affirming the Disjunct,3,0.01176
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,False Equivalence,160,0.6275
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Hasty Generalization,3,0.01176
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,unk,4,0.01569
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Biased Sample Fallacy,1,0.01042
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Causal Oversimplification,6,0.0625
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Fallacy of Division/Composition,1,0.01042
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Hasty Generalization,88,0.9167
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Causal Oversimplification,3,0.1667
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Fallacy of Division/Composition,1,0.05556
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,False Dilemma / Affirming the Disjunct,5,0.2778
+gemma-3-4b-it-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Impossible Expectations,9,0.5
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Ambiguity,Ambiguity,25,0.5682
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Ambiguity,Causal Oversimplification,4,0.09091
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Division/Composition,1,0.02273
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Ambiguity,False Dilemma / Affirming the Disjunct,2,0.04545
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Ambiguity,False Equivalence,6,0.1364
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Ambiguity,Impossible Expectations,6,0.1364
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Ambiguity,11,0.2973
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Biased Sample Fallacy,2,0.05405
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Division/Composition,9,0.2432
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Exclusion,2,0.05405
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Equivalence,4,0.1081
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Hasty Generalization,7,0.1892
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Impossible Expectations,2,0.05405
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Ambiguity,30,0.411
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Biased Sample Fallacy,1,0.0137
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Causal Oversimplification,15,0.2055
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Fallacy of Exclusion,5,0.06849
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,False Dilemma / Affirming the Disjunct,5,0.06849
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Impossible Expectations,17,0.2329
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Ambiguity,15,0.4545
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Causal Oversimplification,2,0.06061
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Division/Composition,10,0.303
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,False Equivalence,3,0.09091
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Hasty Generalization,1,0.0303
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Impossible Expectations,2,0.06061
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Ambiguity,23,0.184
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Causal Oversimplification,1,0.008
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Exclusion,70,0.56
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,5,0.04
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Impossible Expectations,23,0.184
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,unk,3,0.024
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Ambiguity,2,0.1053
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Fallacy of Exclusion,1,0.05263
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,9,0.4737
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Impossible Expectations,6,0.3158
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,unk,1,0.05263
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Equivalence,Ambiguity,30,0.3529
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Equivalence,Causal Oversimplification,5,0.05882
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Division/Composition,7,0.08235
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Equivalence,False Equivalence,33,0.3882
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Equivalence,Hasty Generalization,1,0.01176
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,False Equivalence,Impossible Expectations,9,0.1059
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Ambiguity,5,0.1562
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Biased Sample Fallacy,1,0.03125
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Causal Oversimplification,1,0.03125
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Hasty Generalization,23,0.7188
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Impossible Expectations,2,0.0625
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Impossible Expectations,Ambiguity,3,0.5
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,base,Impossible Expectations,Impossible Expectations,3,0.5
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Ambiguity,45,0.3409
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Biased Sample Fallacy,2,0.01515
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Causal Oversimplification,12,0.09091
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Division/Composition,7,0.05303
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Exclusion,3,0.02273
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Dilemma / Affirming the Disjunct,7,0.05303
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Equivalence,39,0.2955
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Hasty Generalization,6,0.04545
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Impossible Expectations,8,0.06061
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,unk,3,0.02273
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Biased Sample Fallacy,58,0.5225
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Causal Oversimplification,8,0.07207
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Division/Composition,27,0.2432
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Exclusion,1,0.009009
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,False Equivalence,6,0.05405
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Hasty Generalization,11,0.0991
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Ambiguity,6,0.0274
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Biased Sample Fallacy,3,0.0137
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Causal Oversimplification,183,0.8356
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Exclusion,4,0.01826
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Dilemma / Affirming the Disjunct,14,0.06393
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Equivalence,4,0.01826
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Hasty Generalization,4,0.01826
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Impossible Expectations,1,0.004566
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Ambiguity,1,0.0101
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Biased Sample Fallacy,1,0.0101
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Causal Oversimplification,15,0.1515
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Fallacy of Division/Composition,62,0.6263
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,False Equivalence,12,0.1212
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Hasty Generalization,8,0.08081
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Causal Oversimplification,10,0.02667
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Exclusion,360,0.96
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,5,0.01333
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Causal Oversimplification,1,0.01754
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,48,0.8421
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Equivalence,4,0.07018
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Impossible Expectations,4,0.07018
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Ambiguity,33,0.1294
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Biased Sample Fallacy,7,0.02745
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Causal Oversimplification,7,0.02745
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Division/Composition,55,0.2157
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,False Equivalence,148,0.5804
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Hasty Generalization,5,0.01961
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Hasty Generalization,96,1
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Causal Oversimplification,1,0.05556
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,False Dilemma / Affirming the Disjunct,3,0.1667
+Llama-3.1-8B-Instruct-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Impossible Expectations,14,0.7778
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Ambiguity,Ambiguity,1,0.02273
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Exclusion,1,0.02273
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Ambiguity,False Dilemma / Affirming the Disjunct,11,0.25
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Ambiguity,False Equivalence,29,0.6591
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Ambiguity,Hasty Generalization,2,0.04545
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Biased Sample Fallacy,3,0.08108
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Causal Oversimplification,1,0.02703
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Exclusion,3,0.08108
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Dilemma / Affirming the Disjunct,10,0.2703
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Equivalence,15,0.4054
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Hasty Generalization,3,0.08108
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,unk,2,0.05405
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Causal Oversimplification,24,0.3288
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Fallacy of Division/Composition,2,0.0274
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Fallacy of Exclusion,3,0.0411
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Causal Oversimplification,False Dilemma / Affirming the Disjunct,30,0.411
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Causal Oversimplification,False Equivalence,12,0.1644
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Hasty Generalization,1,0.0137
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Impossible Expectations,1,0.0137
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Division/Composition,1,0.0303
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,False Dilemma / Affirming the Disjunct,5,0.1515
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,False Equivalence,24,0.7273
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Hasty Generalization,3,0.09091
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Biased Sample Fallacy,1,0.008
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Causal Oversimplification,1,0.008
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Exclusion,9,0.072
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,109,0.872
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,False Equivalence,5,0.04
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Fallacy of Exclusion,1,0.05263
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,15,0.7895
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Equivalence,3,0.1579
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Division/Composition,4,0.04706
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Exclusion,1,0.01176
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,False Equivalence,False Dilemma / Affirming the Disjunct,2,0.02353
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,False Equivalence,False Equivalence,78,0.9176
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Hasty Generalization,Biased Sample Fallacy,2,0.0625
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Hasty Generalization,Fallacy of Exclusion,1,0.03125
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Hasty Generalization,False Dilemma / Affirming the Disjunct,10,0.3125
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Hasty Generalization,False Equivalence,2,0.0625
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Hasty Generalization,Hasty Generalization,17,0.5312
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Impossible Expectations,Fallacy of Exclusion,1,0.1667
+llama2-13b-qnt4bit,test,gold-dev-only-x10,base,Impossible Expectations,False Dilemma / Affirming the Disjunct,5,0.8333
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Ambiguity,42,0.3182
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Biased Sample Fallacy,2,0.01515
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Causal Oversimplification,5,0.03788
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Division/Composition,22,0.1667
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Exclusion,6,0.04545
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Dilemma / Affirming the Disjunct,3,0.02273
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Equivalence,52,0.3939
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Ambiguity,5,0.04505
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Biased Sample Fallacy,72,0.6486
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Causal Oversimplification,9,0.08108
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Division/Composition,2,0.01802
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Exclusion,3,0.02703
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,False Equivalence,16,0.1441
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Hasty Generalization,3,0.02703
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,unk,1,0.009009
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Ambiguity,5,0.02283
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Causal Oversimplification,182,0.8311
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Division/Composition,3,0.0137
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Exclusion,8,0.03653
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Dilemma / Affirming the Disjunct,7,0.03196
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Equivalence,10,0.04566
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Hasty Generalization,3,0.0137
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Impossible Expectations,1,0.004566
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Ambiguity,8,0.08081
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Biased Sample Fallacy,3,0.0303
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Causal Oversimplification,8,0.08081
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Fallacy of Division/Composition,57,0.5758
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,False Dilemma / Affirming the Disjunct,3,0.0303
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,False Equivalence,20,0.202
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Ambiguity,1,0.002667
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Causal Oversimplification,4,0.01067
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Division/Composition,8,0.02133
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Exclusion,354,0.944
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,7,0.01867
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Equivalence,1,0.002667
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Ambiguity,8,0.1404
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Causal Oversimplification,5,0.08772
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Fallacy of Division/Composition,2,0.03509
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Fallacy of Exclusion,1,0.01754
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,33,0.5789
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Equivalence,5,0.08772
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Impossible Expectations,3,0.05263
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Ambiguity,38,0.149
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Biased Sample Fallacy,5,0.01961
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Causal Oversimplification,8,0.03137
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Division/Composition,58,0.2275
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,False Equivalence,146,0.5725
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Ambiguity,2,0.02083
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Biased Sample Fallacy,1,0.01042
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Causal Oversimplification,5,0.05208
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,False Dilemma / Affirming the Disjunct,1,0.01042
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,False Equivalence,3,0.03125
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Hasty Generalization,84,0.875
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Ambiguity,2,0.1111
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Causal Oversimplification,3,0.1667
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,False Dilemma / Affirming the Disjunct,8,0.4444
+llama2-13b-qnt4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Impossible Expectations,5,0.2778
+phi-4-4bit,test,gold-dev-only-x10,base,Ambiguity,Ambiguity,7,0.1591
+phi-4-4bit,test,gold-dev-only-x10,base,Ambiguity,Causal Oversimplification,14,0.3182
+phi-4-4bit,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Division/Composition,3,0.06818
+phi-4-4bit,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Exclusion,1,0.02273
+phi-4-4bit,test,gold-dev-only-x10,base,Ambiguity,False Dilemma / Affirming the Disjunct,1,0.02273
+phi-4-4bit,test,gold-dev-only-x10,base,Ambiguity,False Equivalence,16,0.3636
+phi-4-4bit,test,gold-dev-only-x10,base,Ambiguity,Hasty Generalization,1,0.02273
+phi-4-4bit,test,gold-dev-only-x10,base,Ambiguity,Impossible Expectations,1,0.02273
+phi-4-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Biased Sample Fallacy,7,0.1892
+phi-4-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Causal Oversimplification,4,0.1081
+phi-4-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Division/Composition,20,0.5405
+phi-4-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Equivalence,1,0.02703
+phi-4-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Hasty Generalization,5,0.1351
+phi-4-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Ambiguity,2,0.0274
+phi-4-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Causal Oversimplification,53,0.726
+phi-4-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Fallacy of Exclusion,12,0.1644
+phi-4-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,False Dilemma / Affirming the Disjunct,5,0.06849
+phi-4-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,False Equivalence,1,0.0137
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Causal Oversimplification,7,0.2121
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Division/Composition,19,0.5758
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,False Equivalence,6,0.1818
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Hasty Generalization,1,0.0303
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Ambiguity,1,0.008
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Causal Oversimplification,5,0.04
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Division/Composition,1,0.008
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Exclusion,114,0.912
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,2,0.016
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,False Equivalence,1,0.008
+phi-4-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Impossible Expectations,1,0.008
+phi-4-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Causal Oversimplification,4,0.2105
+phi-4-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,15,0.7895
+phi-4-4bit,test,gold-dev-only-x10,base,False Equivalence,Ambiguity,3,0.03529
+phi-4-4bit,test,gold-dev-only-x10,base,False Equivalence,Biased Sample Fallacy,1,0.01176
+phi-4-4bit,test,gold-dev-only-x10,base,False Equivalence,Causal Oversimplification,7,0.08235
+phi-4-4bit,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Division/Composition,19,0.2235
+phi-4-4bit,test,gold-dev-only-x10,base,False Equivalence,False Equivalence,54,0.6353
+phi-4-4bit,test,gold-dev-only-x10,base,False Equivalence,Hasty Generalization,1,0.01176
+phi-4-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Hasty Generalization,32,1
+phi-4-4bit,test,gold-dev-only-x10,base,Impossible Expectations,Causal Oversimplification,2,0.3333
+phi-4-4bit,test,gold-dev-only-x10,base,Impossible Expectations,False Dilemma / Affirming the Disjunct,1,0.1667
+phi-4-4bit,test,gold-dev-only-x10,base,Impossible Expectations,Hasty Generalization,1,0.1667
+phi-4-4bit,test,gold-dev-only-x10,base,Impossible Expectations,Impossible Expectations,2,0.3333
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Ambiguity,51,0.3864
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Causal Oversimplification,18,0.1364
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Division/Composition,7,0.05303
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Exclusion,3,0.02273
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Dilemma / Affirming the Disjunct,3,0.02273
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Equivalence,37,0.2803
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Hasty Generalization,4,0.0303
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Impossible Expectations,9,0.06818
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Biased Sample Fallacy,69,0.6216
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Causal Oversimplification,9,0.08108
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Division/Composition,6,0.05405
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,False Equivalence,18,0.1622
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Hasty Generalization,8,0.07207
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,unk,1,0.009009
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Ambiguity,4,0.01826
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Causal Oversimplification,187,0.8539
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Exclusion,7,0.03196
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Dilemma / Affirming the Disjunct,16,0.07306
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Equivalence,2,0.009132
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Impossible Expectations,3,0.0137
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Ambiguity,7,0.07071
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Biased Sample Fallacy,5,0.05051
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Causal Oversimplification,3,0.0303
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Fallacy of Division/Composition,75,0.7576
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,False Equivalence,9,0.09091
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Ambiguity,8,0.02133
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Causal Oversimplification,6,0.016
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Exclusion,354,0.944
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,2,0.005333
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Equivalence,4,0.01067
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Impossible Expectations,1,0.002667
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Ambiguity,1,0.01754
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Causal Oversimplification,7,0.1228
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,41,0.7193
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Equivalence,5,0.08772
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Impossible Expectations,3,0.05263
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Ambiguity,21,0.08235
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Biased Sample Fallacy,5,0.01961
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Causal Oversimplification,3,0.01176
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Division/Composition,13,0.05098
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,False Equivalence,213,0.8353
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Biased Sample Fallacy,2,0.02083
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Causal Oversimplification,3,0.03125
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Hasty Generalization,91,0.9479
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Ambiguity,2,0.1111
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Causal Oversimplification,3,0.1667
+phi-4-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Impossible Expectations,13,0.7222
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Ambiguity,Ambiguity,1,0.02273
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Ambiguity,Causal Oversimplification,10,0.2273
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Exclusion,3,0.06818
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Ambiguity,False Dilemma / Affirming the Disjunct,4,0.09091
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Ambiguity,False Equivalence,20,0.4545
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Ambiguity,Hasty Generalization,5,0.1136
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Ambiguity,Impossible Expectations,1,0.02273
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Biased Sample Fallacy,1,0.02703
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Causal Oversimplification,1,0.02703
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Division/Composition,21,0.5676
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Exclusion,2,0.05405
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Equivalence,1,0.02703
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Biased Sample Fallacy,Hasty Generalization,11,0.2973
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Causal Oversimplification,56,0.7671
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,Fallacy of Exclusion,7,0.09589
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,False Dilemma / Affirming the Disjunct,9,0.1233
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Causal Oversimplification,False Equivalence,1,0.0137
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Causal Oversimplification,7,0.2121
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Division/Composition,20,0.6061
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Exclusion,1,0.0303
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,False Equivalence,4,0.1212
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Hasty Generalization,1,0.0303
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Causal Oversimplification,1,0.008
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Exclusion,121,0.968
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,2,0.016
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Fallacy of Exclusion,Impossible Expectations,1,0.008
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Fallacy of Exclusion,2,0.1053
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,16,0.8421
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Equivalence,1,0.05263
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Equivalence,Causal Oversimplification,2,0.02353
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Division/Composition,4,0.04706
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Exclusion,2,0.02353
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Equivalence,False Dilemma / Affirming the Disjunct,1,0.01176
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Equivalence,False Equivalence,69,0.8118
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,False Equivalence,Hasty Generalization,7,0.08235
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Causal Oversimplification,2,0.0625
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Fallacy of Exclusion,1,0.03125
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Hasty Generalization,Hasty Generalization,29,0.9062
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Impossible Expectations,False Dilemma / Affirming the Disjunct,2,0.3333
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,base,Impossible Expectations,Impossible Expectations,4,0.6667
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Ambiguity,52,0.3939
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Causal Oversimplification,26,0.197
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Division/Composition,11,0.08333
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Exclusion,3,0.02273
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Equivalence,39,0.2955
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Ambiguity,Impossible Expectations,1,0.007576
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Biased Sample Fallacy,80,0.7207
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Causal Oversimplification,11,0.0991
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Division/Composition,10,0.09009
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,False Equivalence,1,0.009009
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Hasty Generalization,9,0.08108
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Ambiguity,1,0.004566
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Biased Sample Fallacy,2,0.009132
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Causal Oversimplification,194,0.8858
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Division/Composition,2,0.009132
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Exclusion,3,0.0137
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Dilemma / Affirming the Disjunct,14,0.06393
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Equivalence,3,0.0137
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Ambiguity,1,0.0101
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Biased Sample Fallacy,1,0.0101
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Causal Oversimplification,13,0.1313
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Fallacy of Division/Composition,66,0.6667
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,False Equivalence,18,0.1818
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Ambiguity,1,0.002667
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Biased Sample Fallacy,1,0.002667
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Causal Oversimplification,7,0.01867
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Exclusion,366,0.976
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Fallacy of Exclusion,2,0.03509
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,53,0.9298
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Impossible Expectations,2,0.03509
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Ambiguity,28,0.1098
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Biased Sample Fallacy,10,0.03922
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Division/Composition,50,0.1961
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Exclusion,1,0.003922
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,False Equivalence,163,0.6392
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,False Equivalence,Hasty Generalization,3,0.01176
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Hasty Generalization,96,1
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Causal Oversimplification,1,0.05556
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,False Dilemma / Affirming the Disjunct,5,0.2778
+Mistral-Small-3.2-24B-Instruct-2506-4bit,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Impossible Expectations,12,0.6667
+all,test,gold-dev-only-x10,base,Ambiguity,Ambiguity,37,0.1682
+all,test,gold-dev-only-x10,base,Ambiguity,Biased Sample Fallacy,1,0.004545
+all,test,gold-dev-only-x10,base,Ambiguity,Causal Oversimplification,49,0.2227
+all,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Division/Composition,7,0.03182
+all,test,gold-dev-only-x10,base,Ambiguity,Fallacy of Exclusion,11,0.05
+all,test,gold-dev-only-x10,base,Ambiguity,False Dilemma / Affirming the Disjunct,20,0.09091
+all,test,gold-dev-only-x10,base,Ambiguity,False Equivalence,76,0.3455
+all,test,gold-dev-only-x10,base,Ambiguity,Hasty Generalization,10,0.04545
+all,test,gold-dev-only-x10,base,Ambiguity,Impossible Expectations,8,0.03636
+all,test,gold-dev-only-x10,base,Ambiguity,unk,1,0.004545
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,Ambiguity,11,0.05946
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,Biased Sample Fallacy,17,0.09189
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,Causal Oversimplification,8,0.04324
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Division/Composition,53,0.2865
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,Fallacy of Exclusion,31,0.1676
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Dilemma / Affirming the Disjunct,11,0.05946
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,False Equivalence,22,0.1189
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,Hasty Generalization,28,0.1514
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,Impossible Expectations,2,0.01081
+all,test,gold-dev-only-x10,base,Biased Sample Fallacy,unk,2,0.01081
+all,test,gold-dev-only-x10,base,Causal Oversimplification,Ambiguity,32,0.08767
+all,test,gold-dev-only-x10,base,Causal Oversimplification,Biased Sample Fallacy,2,0.005479
+all,test,gold-dev-only-x10,base,Causal Oversimplification,Causal Oversimplification,212,0.5808
+all,test,gold-dev-only-x10,base,Causal Oversimplification,Fallacy of Division/Composition,2,0.005479
+all,test,gold-dev-only-x10,base,Causal Oversimplification,Fallacy of Exclusion,33,0.09041
+all,test,gold-dev-only-x10,base,Causal Oversimplification,False Dilemma / Affirming the Disjunct,50,0.137
+all,test,gold-dev-only-x10,base,Causal Oversimplification,False Equivalence,14,0.03836
+all,test,gold-dev-only-x10,base,Causal Oversimplification,Hasty Generalization,1,0.00274
+all,test,gold-dev-only-x10,base,Causal Oversimplification,Impossible Expectations,19,0.05205
+all,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Ambiguity,15,0.09091
+all,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Causal Oversimplification,25,0.1515
+all,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Division/Composition,65,0.3939
+all,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Fallacy of Exclusion,10,0.06061
+all,test,gold-dev-only-x10,base,Fallacy of Division/Composition,False Dilemma / Affirming the Disjunct,5,0.0303
+all,test,gold-dev-only-x10,base,Fallacy of Division/Composition,False Equivalence,37,0.2242
+all,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Hasty Generalization,6,0.03636
+all,test,gold-dev-only-x10,base,Fallacy of Division/Composition,Impossible Expectations,2,0.01212
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,Ambiguity,24,0.0384
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,Biased Sample Fallacy,3,0.0048
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,Causal Oversimplification,15,0.024
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Division/Composition,2,0.0032
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,Fallacy of Exclusion,428,0.6848
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,118,0.1888
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,False Equivalence,6,0.0096
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,Impossible Expectations,25,0.04
+all,test,gold-dev-only-x10,base,Fallacy of Exclusion,unk,4,0.0064
+all,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Ambiguity,2,0.02105
+all,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Causal Oversimplification,10,0.1053
+all,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Fallacy of Exclusion,6,0.06316
+all,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,66,0.6947
+all,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,False Equivalence,4,0.04211
+all,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,Impossible Expectations,6,0.06316
+all,test,gold-dev-only-x10,base,False Dilemma / Affirming the Disjunct,unk,1,0.01053
+all,test,gold-dev-only-x10,base,False Equivalence,Ambiguity,33,0.07765
+all,test,gold-dev-only-x10,base,False Equivalence,Biased Sample Fallacy,1,0.002353
+all,test,gold-dev-only-x10,base,False Equivalence,Causal Oversimplification,44,0.1035
+all,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Division/Composition,48,0.1129
+all,test,gold-dev-only-x10,base,False Equivalence,Fallacy of Exclusion,17,0.04
+all,test,gold-dev-only-x10,base,False Equivalence,False Dilemma / Affirming the Disjunct,6,0.01412
+all,test,gold-dev-only-x10,base,False Equivalence,False Equivalence,256,0.6024
+all,test,gold-dev-only-x10,base,False Equivalence,Hasty Generalization,10,0.02353
+all,test,gold-dev-only-x10,base,False Equivalence,Impossible Expectations,9,0.02118
+all,test,gold-dev-only-x10,base,False Equivalence,unk,1,0.002353
+all,test,gold-dev-only-x10,base,Hasty Generalization,Ambiguity,5,0.03125
+all,test,gold-dev-only-x10,base,Hasty Generalization,Biased Sample Fallacy,8,0.05
+all,test,gold-dev-only-x10,base,Hasty Generalization,Causal Oversimplification,6,0.0375
+all,test,gold-dev-only-x10,base,Hasty Generalization,Fallacy of Exclusion,7,0.04375
+all,test,gold-dev-only-x10,base,Hasty Generalization,False Dilemma / Affirming the Disjunct,10,0.0625
+all,test,gold-dev-only-x10,base,Hasty Generalization,False Equivalence,2,0.0125
+all,test,gold-dev-only-x10,base,Hasty Generalization,Hasty Generalization,119,0.7438
+all,test,gold-dev-only-x10,base,Hasty Generalization,Impossible Expectations,2,0.0125
+all,test,gold-dev-only-x10,base,Hasty Generalization,unk,1,0.00625
+all,test,gold-dev-only-x10,base,Impossible Expectations,Ambiguity,3,0.1
+all,test,gold-dev-only-x10,base,Impossible Expectations,Causal Oversimplification,6,0.2
+all,test,gold-dev-only-x10,base,Impossible Expectations,Fallacy of Exclusion,2,0.06667
+all,test,gold-dev-only-x10,base,Impossible Expectations,False Dilemma / Affirming the Disjunct,9,0.3
+all,test,gold-dev-only-x10,base,Impossible Expectations,Hasty Generalization,1,0.03333
+all,test,gold-dev-only-x10,base,Impossible Expectations,Impossible Expectations,9,0.3
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,Ambiguity,222,0.3364
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,Biased Sample Fallacy,7,0.01061
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,Causal Oversimplification,93,0.1409
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Division/Composition,59,0.08939
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,Fallacy of Exclusion,20,0.0303
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Dilemma / Affirming the Disjunct,16,0.02424
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,False Equivalence,201,0.3045
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,Hasty Generalization,13,0.0197
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,Impossible Expectations,24,0.03636
+all,test,gold-dev-only-x10,fine-tuned,Ambiguity,unk,5,0.007576
+all,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Ambiguity,6,0.01081
+all,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Biased Sample Fallacy,343,0.618
+all,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Causal Oversimplification,42,0.07568
+all,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Division/Composition,61,0.1099
+all,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Fallacy of Exclusion,6,0.01081
+all,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,False Equivalence,52,0.09369
+all,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,Hasty Generalization,39,0.07027
+all,test,gold-dev-only-x10,fine-tuned,Biased Sample Fallacy,unk,6,0.01081
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Ambiguity,18,0.01644
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Biased Sample Fallacy,6,0.005479
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Causal Oversimplification,942,0.8603
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Division/Composition,6,0.005479
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Fallacy of Exclusion,30,0.0274
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Dilemma / Affirming the Disjunct,60,0.05479
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,False Equivalence,19,0.01735
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Hasty Generalization,7,0.006393
+all,test,gold-dev-only-x10,fine-tuned,Causal Oversimplification,Impossible Expectations,7,0.006393
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Ambiguity,17,0.03434
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Biased Sample Fallacy,10,0.0202
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Causal Oversimplification,61,0.1232
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Fallacy of Division/Composition,321,0.6485
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,False Dilemma / Affirming the Disjunct,3,0.006061
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,False Equivalence,73,0.1475
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,Hasty Generalization,8,0.01616
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Division/Composition,unk,2,0.00404
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Ambiguity,10,0.005333
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Biased Sample Fallacy,1,0.0005333
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Causal Oversimplification,47,0.02507
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Division/Composition,13,0.006933
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Fallacy of Exclusion,1777,0.9477
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Dilemma / Affirming the Disjunct,17,0.009067
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,False Equivalence,7,0.003733
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,Impossible Expectations,1,0.0005333
+all,test,gold-dev-only-x10,fine-tuned,Fallacy of Exclusion,unk,2,0.001067
+all,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Ambiguity,9,0.03158
+all,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Biased Sample Fallacy,1,0.003509
+all,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Causal Oversimplification,16,0.05614
+all,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Fallacy of Division/Composition,2,0.007018
+all,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Fallacy of Exclusion,3,0.01053
+all,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Dilemma / Affirming the Disjunct,223,0.7825
+all,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,False Equivalence,17,0.05965
+all,test,gold-dev-only-x10,fine-tuned,False Dilemma / Affirming the Disjunct,Impossible Expectations,14,0.04912
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,Ambiguity,135,0.1059
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,Biased Sample Fallacy,37,0.02902
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,Causal Oversimplification,44,0.03451
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Division/Composition,207,0.1624
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,Fallacy of Exclusion,4,0.003137
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,False Dilemma / Affirming the Disjunct,3,0.002353
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,False Equivalence,830,0.651
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,Hasty Generalization,11,0.008627
+all,test,gold-dev-only-x10,fine-tuned,False Equivalence,unk,4,0.003137
+all,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Ambiguity,2,0.004167
+all,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Biased Sample Fallacy,4,0.008333
+all,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Causal Oversimplification,14,0.02917
+all,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Fallacy of Division/Composition,1,0.002083
+all,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,False Dilemma / Affirming the Disjunct,1,0.002083
+all,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,False Equivalence,3,0.00625
+all,test,gold-dev-only-x10,fine-tuned,Hasty Generalization,Hasty Generalization,455,0.9479
+all,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Ambiguity,4,0.04444
+all,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Causal Oversimplification,11,0.1222
+all,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Fallacy of Division/Composition,1,0.01111
+all,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,False Dilemma / Affirming the Disjunct,21,0.2333
+all,test,gold-dev-only-x10,fine-tuned,Impossible Expectations,Impossible Expectations,53,0.5889
 gemma-3-4b-it-4bit,test,gpt-5-k-15-m-5,base,Ambiguity,Ambiguity,3,0.06818
 gemma-3-4b-it-4bit,test,gpt-5-k-15-m-5,base,Ambiguity,Biased Sample Fallacy,1,0.02273
 gemma-3-4b-it-4bit,test,gpt-5-k-15-m-5,base,Ambiguity,Causal Oversimplification,21,0.4773

@@ -51,8 +51,16 @@ python analyze_synthetic_dataset.py
 | o4-mini-k-15-m-0 | `--raw-output-folders $F-15` |
 | o4-mini-k-15-m-5-random-content | `--raw-output-folders $F-15 --raw-output-folders $P-5 --random-baseline` |
 | gold-dev-only | `--gold-only` |
+| gold-dev-only-x10 (repeated gold) | not built by `create_fine_tuning_dataset.py`: gold-dev-only repeated ten times (below) |
 | gpt-5-k-15-m-5 | the same as the selected set with the gpt-5 folders |
 | `<dataset>-A` (selection) | the dataset's arguments and `--train-ids-file dataset/dev_split_A.txt` |
+
+gold-dev-only-x10 repeats the 96 gold-only training samples ten times (960 samples) and keeps the gold-only validation set:
+```bash
+mkdir -p output/datasets/gold-dev-only-x10
+for _ in $(seq 10); do cat output/datasets/gold-dev-only/train.jsonl; done > output/datasets/gold-dev-only-x10/train.jsonl
+cp output/datasets/gold-dev-only/valid.jsonl output/datasets/gold-dev-only-x10/valid.jsonl
+```
 
 ### Fine-tuning and inference
 Fallacies are classified with premise using the [classify with definition template](missci/prompt_templates/cls_with_premise/classify-D.txt). The commands below train and evaluate `phi-4-4bit` on the selected dataset with seed 0.
@@ -77,27 +85,34 @@ Base model:
 ```bash
 python run_mlx_fallacy_classification.py --model-name phi-4-4bit
 ```
+Few-shot base model ([template](prompt_templates/cls_with_premise/classify-D-few-shot.txt) with one dev demonstration per class):
+```bash
+python create_few_shot_template.py
+python run_mlx_fallacy_classification.py --model-name phi-4-4bit --prompt-template cls_with_premise/classify-D-few-shot.txt
+```
 ### Selection
 Selection runs train phi-4-4bit on the `-A` sets as above, with `--val-batches -1`. [selection.csv](results/selection.csv) holds the final validation loss of each run.
 ### Results
 ```bash
 python aggregate_predictions.py
 python analyze_predictions.py <prediction file>  # one file
+python analyze_dev_overlap.py  # test split without the arguments whose claim occurs in the dev split
+python analyze_synthetic_test_similarity.py  # near-duplicates between the synthetic data and the test split
 ```
-Files: [selection.csv](results/selection.csv) (validation loss per selection run), [scores.csv](results/scores.csv) (accuracy, macro F1 and answer parsing per prediction file), [summary.csv](results/summary.csv) (per model and training dataset: base vs fine-tuned with seed spread, bootstrap CI and McNemar tests, ablations vs the full set), [per_class.csv](results/per_class.csv) (MISSCI test, MAFALDA and Logic, per model and class: base vs fine-tuned precision, recall, F1 and share of predictions, and their mean over the models), [confusion.csv](results/confusion.csv) (MISSCI test, MAFALDA and Logic confusion matrices per model and pooled over the models). `python aggregate_predictions.py --per-class` prints the per-class tables and rewrites only the last two files. Prediction files are written to `missci/predictions/classify-given-gold-premise-raw/` and scored by [aggregate_predictions.py](aggregate_predictions.py).
+Files: [selection.csv](results/selection.csv) (validation loss per selection run), [scores.csv](results/scores.csv) (accuracy, macro F1 and answer parsing per prediction file), [summary.csv](results/summary.csv) (per model and training dataset: base vs fine-tuned with seed spread, bootstrap CI and McNemar tests, ablations vs the full set; few-shot base models), [summary_no_dev_overlap.csv](results/summary_no_dev_overlap.csv) (the same without those test arguments, and the change), [synthetic_test_similarity.csv](results/synthetic_test_similarity.csv) (nearest o4-mini synthetic text of each test text, cosine similarity and inspection threshold), [per_class.csv](results/per_class.csv) (MISSCI test, MAFALDA and Logic, per model and class: base vs fine-tuned precision, recall, F1 and share of predictions, and their mean over the models), [confusion.csv](results/confusion.csv) (MISSCI test, MAFALDA and Logic confusion matrices per model and pooled over the models). `python aggregate_predictions.py --per-class` prints the per-class tables and rewrites only the last two files. Prediction files are written to `missci/predictions/classify-given-gold-premise-raw/` and scored by [aggregate_predictions.py](aggregate_predictions.py).
 
 Selected dataset, MISSCI test split (fine-tuned: mean ± std over 3 seeds):
 
 | Model | Size | Base acc | Base F1 | Fine-tuned acc | Fine-tuned F1 |
 |---|---|---|---|---|---|
-| Gemma 3 | 4B | 0.553 | 0.367 | 0.752 ± 0.014 | 0.678 ± 0.002 |
-| LLaMA 3.1 | 8B | 0.419 | 0.344 | 0.740 ± 0.014 | 0.630 ± 0.017 |
-| LLaMA 2 | 13B | 0.326 | 0.218 | 0.729 ± 0.049 | 0.655 ± 0.042 |
+| Gemma 3 | 4B | 0.553 | 0.408 | 0.752 ± 0.014 | 0.678 ± 0.002 |
+| LLaMA 3.1 | 8B | 0.419 | 0.382 | 0.740 ± 0.014 | 0.676 ± 0.024 |
+| LLaMA 2 | 13B | 0.326 | 0.243 | 0.729 ± 0.049 | 0.655 ± 0.042 |
 | Phi-4 | 14B | 0.667 | 0.569 | 0.775 ± 0.015 | 0.714 ± 0.019 |
 | Mistral Small 3.2 | 24B | 0.698 | 0.553 | 0.804 ± 0.017 | 0.759 ± 0.029 |
 
 ## Cross-dataset sets
-To test whether the pipeline generalizes beyond the MISSCI domain, we evaluate the fine-tuned models on external fallacy datasets. Adapters are from fine-tuning on MISSCI synthetic data only — no external samples are used during training. Each dataset has its own conversion script that maps source fallacy classes to the MISSCI 9-class taxonomy and produces a JSONL file compatible with the same classification pipeline.
+To test whether the pipeline generalizes beyond the MISSCI domain, we evaluate the fine-tuned models on external fallacy datasets. Adapters are from fine-tuning on MISSCI dev data only — no external samples are used during training. Each dataset has its own conversion script that maps source fallacy classes to the MISSCI 9-class taxonomy and produces a JSONL file compatible with the same classification pipeline.
 ```bash
 python run_mlx_fallacy_classification.py --model-name phi-4-4bit --dataset-path dataset/mafalda.test.jsonl \
 --adapter-path trained_adapters_final/adapters_phi-4-4bit_o4-mini-k-15-m-5_seed0
@@ -141,6 +156,6 @@ The conversion script maps 4 Logic classes one-to-one to MISSCI classes:
 python create_logic_dataset.py  # -> dataset/logic.test.jsonl (1129 entries)
 ```
 ## OpenAI runner
-`python run_openai_fallacy_classification.py --model-name gpt-4.1` (OpenAI API, temperature 0) writes a zero-shot prediction file for the MISSCI test split with the same prompt, parser and scoring as the base models. Once the file exists, the same command makes no API calls and prints its accuracy and macro F1 with bootstrap 95% CIs, and an exact McNemar test of each fine-tuned seed against it.
+`python run_openai_fallacy_classification.py --model-name gpt-4.1` (OpenAI API, temperature 0) writes a zero-shot prediction file for the MISSCI test split with the same prompt, parser and scoring as the base models. Once the file exists, the same command makes no API calls and prints its accuracy and macro F1 with bootstrap 95% CIs, an exact McNemar test of each fine-tuned seed against it with Holm-adjusted p-values, and a paired bootstrap of each model's seed-mean accuracy. Few-shot: add `--prompt-template cls_with_premise/classify-D-few-shot.txt`.
 ## Human validation
 [Sample](human_validation/MisSynth.o4-mini.human_eval.jsonl) (`python human_validation/create_human_eval_dataset.py`), [annotation guidelines](human_validation/README.md) and [annotations](human_validation/MisSynth.o4-mini.human_eval.annotations.jsonl).

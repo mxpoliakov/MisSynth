@@ -33,7 +33,10 @@ class MLXClassifyGenerateTemplateFiller(FallacyWiseTemplateFiller):
     def __init__(self, prompt_template_name: str) -> None:
         self.prompt_template_name = prompt_template_name
         self.dest_file_prefix = ""
-        self.prompt_template: str = read_text(os.path.join("missci/prompt_templates", prompt_template_name))
+        template_path = os.path.join("missci/prompt_templates", prompt_template_name)
+        if not os.path.exists(template_path):
+            template_path = os.path.join("prompt_templates", prompt_template_name)
+        self.prompt_template: str = read_text(template_path)
 
     def get_prompts(self, argument: dict) -> Iterable[dict]:
         for item in self._get_items_for_prompt(argument):

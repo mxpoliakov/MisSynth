@@ -11,6 +11,7 @@ import pandas as pd
 import typer
 from rouge_score import tokenizers
 
+from create_unified_dataset import get_article_excerpts
 from missci.util.fileutil import read_jsonl
 
 
@@ -187,7 +188,7 @@ def analyze_synthetic_dataset(
     print("\n--- ROUGE-1 recall against the article excerpt ---")
     synthetic_dataset: list[dict[str, any]] = list(read_jsonl(synth_dataset_file))
     missci_dev_dataset: list[dict[str, any]] = list(read_jsonl(missci_dev_file))
-    excerpts = {row["id"]: Counter(tokenizer.tokenize(row["rag_article_excerpt"])) for row in synthetic_dataset}
+    excerpts = {argument_id: Counter(tokenizer.tokenize(e)) for argument_id, e in get_article_excerpts().items()}
 
     entities: dict[str, list[tuple[str, str]]] = {}
     for name, extractor in [
@@ -260,7 +261,7 @@ def analyze_synthetic_dataset(
 
     if csv_file:
         os.makedirs(os.path.dirname(csv_file) or ".", exist_ok=True)
-        table.to_csv(csv_file, index=False)
+        table.to_csv(csv_file, index=False, float_format="%.4g", lineterminator="\r\n")
         print(f"\nwrote {csv_file}")
 
 

@@ -42,23 +42,17 @@ def get_synthetic_fallacies(raw_output_folder: str, sample_id: str) -> list[dict
     return synthetic_fallacies
 
 
-def create_unified_dataset(
+def get_article_excerpts(
     embeddings_model_name: str = DEFAULT_EMBEDDINGS_MODEL_NAME,
     vector_store_filename: str = DEFAULT_VECTOR_STORE_FILENAME,
     similarity_search_k: int = 5,
     split: MissciSplit = MissciSplit.DEV,
-    model_name: str = "o4-mini",
-    raw_output_folders: list[str] | None = None,
-) -> None:
-    if raw_output_folders is None:
-        raw_output_folders = [output_file for output_file in os.listdir("output") if ".jsonl" not in output_file]
+) -> dict[str, str]:
+    """Article excerpt retrieved for each argument from its own source article, as in generation."""
     embeddings = HuggingFaceEmbeddings(model_name=embeddings_model_name)
     vector_store = InMemoryVectorStore.load(f"vector_stores/{vector_store_filename}", embeddings)
-    data = list(read_jsonl(f"missci/dataset/{split}.missci.jsonl"))
-
-    dataset_list = []
-
-    for sample in data:
+    article_excerpts = {}
+    for sample in read_jsonl(f"missci/dataset/{split}.missci.jsonl"):
         url = sample["study"]["url"]
 
         def filter_by_source(doc: Document, url: str = url) -> bool:
@@ -67,12 +61,26 @@ def create_unified_dataset(
         docs = vector_store.similarity_search(
             sample["argument"]["claim"], k=similarity_search_k, filter=filter_by_source
         )
-        article_excerpt = "\n".join([doc.page_content for doc in docs])
+        article_excerpts[sample["id"]] = "\n".join([doc.page_content for doc in docs])
+    return article_excerpts
+
+
+def create_unified_dataset(
+    split: MissciSplit = MissciSplit.DEV,
+    model_name: str = "o4-mini",
+    raw_output_folders: list[str] | None = None,
+) -> None:
+    if raw_output_folders is None:
+        raw_output_folders = [output_file for output_file in os.listdir("output") if ".jsonl" not in output_file]
+    data = list(read_jsonl(f"missci/dataset/{split}.missci.jsonl"))
+
+    dataset_list = []
+
+    for sample in data:
         row = {
             "id": sample["id"],
             "missci_claim": sample["argument"]["claim"],
             "missci_premise": sample["argument"]["accurate_premise_p0"]["premise"],
-            "rag_article_excerpt": article_excerpt,
         }
 
         for raw_output_folder in raw_output_folders:

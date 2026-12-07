@@ -27,6 +27,7 @@ from analyze_predictions import score_predictions
 PREDICTIONS_DIR = "missci/predictions/classify-given-gold-premise-raw"
 RESULTS_DIR = "results"
 TEMPLATE = "cls_with_premise_classify-D"
+FEW_SHOT_TEMPLATE = f"{TEMPLATE}-few-shot"  # base models only
 # By model size.
 MODELS = (
     "gemma-3-4b-it-4bit",
@@ -52,6 +53,7 @@ DATASETS = (
     "o4-mini-k-15-m-0",
     "o4-mini-k-15-m-5-random-content",
     "gold-dev-only",
+    "gold-dev-only-x10",
     "gpt-5-k-15-m-5",
 )
 # Per-class rows averaged over the models of a table.
@@ -62,7 +64,7 @@ ALL_MODELS_MEAN_COLUMNS = (
 )  # fmt: skip
 PAIRED_BOOTSTRAP_RESAMPLES = 3000
 FILE_PATTERN = re.compile(
-    rf"^(?P<model>.+?)_{TEMPLATE}_(?P<eval_set>{'|'.join(EVAL_SETS)})(?:_(?P<dataset>.+)_seed(?P<seed>\d+))?\.jsonl$"
+    rf"^(?P<model>.+?)_(?P<template>{TEMPLATE}(?:-few-shot)?)_(?P<eval_set>{'|'.join(EVAL_SETS)})(?:_(?P<dataset>.+)_seed(?P<seed>\d+))?\.jsonl$"
 )
 SEED_PATTERN = re.compile(r"_seed(\d+)\.jsonl$")
 
@@ -86,6 +88,7 @@ def get_prediction_files(predictions_dir: str) -> list[dict]:
             EVAL_SETS.index(file["eval_set"]),
             DATASETS.index(dataset) + 1 if dataset in DATASETS else len(DATASETS) + 1,
             dataset,
+            file["template"],
             MODELS.index(file["model"]),
             int(file["seed"] or -1),
         )
@@ -100,23 +103,13 @@ def get_seed_files(predictions_dir: str, model: str, eval_set: str, dataset: str
     return dict(sorted(files.items()))
 
 
-def get_gold_class_macro_f1(report: dict) -> float:
-    """Macro F1 over the gold classes only, without ``unk``."""
-    f1_scores = [
-        scores["f1-score"]
-        for label, scores in report.items()
-        if isinstance(scores, dict) and label not in ("macro avg", "weighted avg") and scores["support"] > 0
-    ]
-    return sum(f1_scores) / len(f1_scores)
-
-
 def get_std(values: list[float]) -> float:
     return statistics.stdev(values) if len(values) > 1 else float("nan")
 
 
 def get_macro_f1(gold: np.ndarray, scored: np.ndarray) -> float:
-    """MISSCI's macro F1 (``unk`` averaged in), as in analyze_predictions.py."""
-    return f1_score(gold, scored, average="macro", zero_division=0, labels=sorted(set(gold) | set(scored)))
+    """Macro F1 over the gold classes in ``gold`` (``unk`` only as an error), as in analyze_predictions.py."""
+    return f1_score(gold, scored, average="macro", zero_division=0, labels=sorted(set(gold)))
 
 
 @cache
@@ -195,10 +188,11 @@ def add_answered_items(row: dict, base: dict, seeds: list[dict]) -> None:
 
 
 def aggregate_model(
-    predictions_dir: str, model: str, eval_set: str, dataset: str, bootstrap_resamples: int
+    predictions_dir: str, model: str, eval_set: str, dataset: str | None, bootstrap_resamples: int
 ) -> dict | None:
-    base_file = f"{predictions_dir}/{model}_{TEMPLATE}_{eval_set}.jsonl"
-    seed_files = get_seed_files(predictions_dir, model, eval_set, dataset)
+    template = TEMPLATE if dataset else FEW_SHOT_TEMPLATE  # without a fine-tuning dataset: few-shot base model
+    base_file = f"{predictions_dir}/{model}_{template}_{eval_set}.jsonl"
+    seed_files = get_seed_files(predictions_dir, model, eval_set, dataset) if dataset else {}
     has_base = Path(base_file).exists()
     if not has_base and not seed_files:
         print(f"skip {model}: no base file and no seed files")
@@ -212,13 +206,13 @@ def aggregate_model(
             raise ValueError(message)
 
     row: dict = {"model": model, "eval_set": eval_set, "dataset": dataset, "n_items": len(item_ids)}
+    row["template"] = template
     base = score(base_file) if has_base else None
     if base:
         row["base_acc"] = base["acc"]
         row["base_acc_ci_low"], row["base_acc_ci_high"] = get_bootstrap_ci(base["correct"], bootstrap_resamples)
         row["base_macro_f1"] = base["macro_f1"]
         row["base_macro_f1_ci_low"], row["base_macro_f1_ci_high"] = get_macro_f1_ci((base_file,))
-        row["base_macro_f1_gold"] = get_gold_class_macro_f1(base["report"])
         row["base_unk"] = base["unk"]
 
     seeds = [score(path) for path in seed_files.values()]
@@ -226,14 +220,12 @@ def aggregate_model(
     if seeds:
         accs = [seed["acc"] for seed in seeds]
         f1s = [seed["macro_f1"] for seed in seeds]
-        gold_f1s = [get_gold_class_macro_f1(seed["report"]) for seed in seeds]
         mean_correct = [sum(values) / len(seeds) for values in zip(*(seed["correct"] for seed in seeds), strict=True)]
         row["ft_acc_mean"], row["ft_acc_std"] = statistics.mean(accs), get_std(accs)
         row["ft_acc_ci_low"], row["ft_acc_ci_high"] = get_bootstrap_ci(mean_correct, bootstrap_resamples)
         row["ft_macro_f1_mean"], row["ft_macro_f1_std"] = statistics.mean(f1s), get_std(f1s)
         row["ft_macro_f1_ci_low"], row["ft_macro_f1_ci_high"] = get_macro_f1_ci(tuple(seed_files.values()))
-        row["ft_macro_f1_gold_mean"], row["ft_macro_f1_gold_std"] = statistics.mean(gold_f1s), get_std(gold_f1s)
-        row["seed_acc"], row["seed_macro_f1"], row["seed_macro_f1_gold"] = accs, f1s, gold_f1s
+        row["seed_acc"], row["seed_macro_f1"] = accs, f1s
         row["seed_unk"] = [seed["unk"] for seed in seeds]
     if base and seeds:
         row["delta_acc"] = row["ft_acc_mean"] - base["acc"]
@@ -350,8 +342,8 @@ def format_mean_std(row: dict, key: str) -> str:
 
 def print_summary(rows: list[dict]) -> None:
     header = (
-        f"{'model':<22} {'base acc':>8} {'base 95% CI':>15} {'base F1':>7} {'F1 95% CI':>15} {'(gold)':>7} | "
-        f"{'seeds':>5} {'FT acc':>13} {'FT 95% CI':>15} {'FT F1':>13} {'FT F1 95% CI':>15} {'FT F1 (gold)':>13} | "
+        f"{'model':<22} {'base acc':>8} {'base 95% CI':>15} {'base F1':>7} {'F1 95% CI':>15} | "
+        f"{'seeds':>5} {'FT acc':>13} {'FT 95% CI':>15} {'FT F1':>13} {'FT F1 95% CI':>15} | "
         f"{'Δacc':>6} {'ΔF1':>6}"
     )
     print(header)
@@ -360,10 +352,9 @@ def print_summary(rows: list[dict]) -> None:
         name = DISPLAY_NAMES.get(row["model"], row["model"])
         base = (
             f"{row['base_acc']:>8.3f} [{row['base_acc_ci_low']:.3f}, {row['base_acc_ci_high']:.3f}] "
-            f"{row['base_macro_f1']:>7.3f} [{row['base_macro_f1_ci_low']:.3f}, {row['base_macro_f1_ci_high']:.3f}] "
-            f"{row['base_macro_f1_gold']:>7.3f}"
+            f"{row['base_macro_f1']:>7.3f} [{row['base_macro_f1_ci_low']:.3f}, {row['base_macro_f1_ci_high']:.3f}]"
             if "base_acc" in row
-            else f"{'-':>8} {'-':>15} {'-':>7} {'-':>15} {'-':>7}"
+            else f"{'-':>8} {'-':>15} {'-':>7} {'-':>15}"
         )
         ft_ci = f"[{row['ft_acc_ci_low']:.3f}, {row['ft_acc_ci_high']:.3f}]" if "ft_acc_mean" in row else "-"
         ft_f1_ci = (
@@ -372,11 +363,10 @@ def print_summary(rows: list[dict]) -> None:
         delta = f"{row['delta_acc']:>+6.3f} {row['delta_macro_f1']:>+6.3f}" if "delta_acc" in row else ""
         print(
             f"{name[:22]:<22} {base} | {len(row['seeds']):>5} {format_mean_std(row, 'ft_acc'):>13} {ft_ci:>15} "
-            f"{format_mean_std(row, 'ft_macro_f1'):>13} {ft_f1_ci:>15} "
-            f"{format_mean_std(row, 'ft_macro_f1_gold'):>13} | {delta}"
+            f"{format_mean_std(row, 'ft_macro_f1'):>13} {ft_f1_ci:>15} | {delta}"
         )
 
-    print("\nPer seed (acc / macro F1 / gold-class F1, unk, McNemar vs base: FT-only-correct / base-only-correct, p):")
+    print("\nPer seed (acc / macro F1, unk, McNemar vs base: FT-only-correct / base-only-correct, p):")
     for row in rows:
         name = DISPLAY_NAMES.get(row["model"], row["model"])
         for i, seed in enumerate(row["seeds"]):
@@ -387,8 +377,8 @@ def print_summary(rows: list[dict]) -> None:
                 else ""
             )
             print(
-                f"  {name[:22]:<22} seed {seed}: {row['seed_acc'][i]:.3f} / {row['seed_macro_f1'][i]:.3f} / "
-                f"{row['seed_macro_f1_gold'][i]:.3f}, unk {row['seed_unk'][i]}{test}"
+                f"  {name[:22]:<22} seed {seed}: {row['seed_acc'][i]:.3f} / {row['seed_macro_f1'][i]:.3f}, "
+                f"unk {row['seed_unk'][i]}{test}"
             )
 
     if any("vs_full_mcnemar_p" in row for row in rows):
@@ -478,14 +468,13 @@ def print_per_class(rows: list[dict], cells: list[dict]) -> None:
 
 
 SUMMARY_COLUMNS = [
-    "model", "eval_set", "dataset", "n_items",
+    "model", "eval_set", "dataset", "template", "n_items",
     "base_acc", "base_acc_ci_low", "base_acc_ci_high",
-    "base_macro_f1", "base_macro_f1_ci_low", "base_macro_f1_ci_high", "base_macro_f1_gold", "base_unk",
+    "base_macro_f1", "base_macro_f1_ci_low", "base_macro_f1_ci_high", "base_unk",
     "seeds", "ft_acc_mean", "ft_acc_std", "ft_acc_ci_low", "ft_acc_ci_high",
     "ft_macro_f1_mean", "ft_macro_f1_std", "ft_macro_f1_ci_low", "ft_macro_f1_ci_high",
-    "ft_macro_f1_gold_mean", "ft_macro_f1_gold_std",
     "delta_acc", "delta_macro_f1",
-    "seed_acc", "seed_macro_f1", "seed_macro_f1_gold", "seed_unk",
+    "seed_acc", "seed_macro_f1", "seed_unk",
     "ft_only_correct", "base_only_correct", "mcnemar_p",
     "base_refusals", "answered_base_acc", "answered_seed_acc",
     "answered_ft_only_correct", "answered_base_only_correct", "answered_mcnemar_p",
@@ -554,8 +543,9 @@ def aggregate_predictions(
         write_csv(confusion_rows, CONFUSION_COLUMNS, f"{RESULTS_DIR}/confusion.csv")
         return
 
+    few_shot = [(file["eval_set"], None) for file in prediction_files if file["template"] == FEW_SHOT_TEMPLATE]
     rows = []
-    for table_eval_set, table_dataset in tables:
+    for table_eval_set, table_dataset in tables + list(dict.fromkeys(few_shot)):
         if (eval_set and table_eval_set != eval_set) or (dataset and table_dataset != dataset):
             continue
         table = []

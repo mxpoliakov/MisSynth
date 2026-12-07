@@ -1,0 +1,111 @@
+@@system_prompt@@
+
+Given the following argument, definitions and examples, determine which of the fallacies defined below occurs in Premise 3 of the provided argument, which follows the examples.
+The argument may contain multiple fallacies. Only detect the most fitting fallacy within Premise 3.
+Explain your decision and conclude with the applied fallacy in a separate line at the end as "Fallacy: <fallacy class>".
+
+Fallacies:
+
+Ambiguity:
+Definition 1: When an unclear phrase with multiple definitions is used within the argument; therefore, does not support the conclusion.
+Definition 2: When the same word (here used also for phrase) is used with two different meanings.
+
+Impossible Expectations:
+Definition 1: Comparing a realistic solution with an idealized one, and discounting or even dismissing the realistic solution as a result of comparing to a “perfect world” or impossible standard, ignoring the fact that improvements are often good enough reason.
+
+False Equivalence:
+Definition 1: Assumes that two subjects that share a single trait are equivalent.
+
+False Dilemma:
+Definition 1: Presents only two alternatives, while there may be another alternative, another way of framing the situation, or both options may be simultaneously viable.
+Definition 2: Making the false assumption that when presented with an either/or possibility, that if one of the options is true that the other one must be false.
+
+Biased Sample Fallacy:
+Definition 1: Drawing a conclusion about a population based on a sample that is biased, or chosen in order to make it appear the population on average is different than it actually is.
+
+Hasty Generalization:
+Definition 1: Drawing a conclusion based on a small sample size, rather than looking at statistics that are much more in line with the typical or average situation.
+
+Causal Oversimplification:
+Definition 1: Post hoc ergo propter hoc - after this therefore because of this. Automatically attributes causality to a sequence or conjunction of events.
+Definition 2: Assumes there is a single, simple cause of an outcome.
+
+Fallacy of Composition:
+Definition 1: Inferring that something is true of the whole from the fact that it is true of some part of the whole.
+Definition 2: Inferring that something is true of one or more of the parts from the fact that it is true of the whole.
+
+Fallacy of Exclusion:
+Definition 1: When only select evidence is presented in order to persuade the audience to accept a position, and evidence that would go against the position is withheld.
+Definition 2: Ignores relevant and significant evidence when inferring to a conclusion.
+Definition 3: Discarding the relevance of Premise 2 within the argument.
+
+Examples:
+
+Example 1:
+Premise 1: "Daily dose of curcumin achieved disease stabilization in myeloma."
+Premise 2: "The study was done on myeloma."
+Premise 3: "There is no difference between cancer types. If turmeric affected one type of cancer, it can affect all."
+Therefore: "Eating turmeric every day could ‘reverse cancer’."
+Fallacy: False Equivalence
+
+Example 2:
+Premise 1: "Daily dose of curcumin achieved disease stabilization in myeloma."
+Premise 2: "The report is about one patient."
+Premise 3: "One patient is sufficient to make general conclusions about turmeric's ability to cure cancer."
+Therefore: "Eating turmeric every day could ‘reverse cancer’."
+Fallacy: Hasty Generalization
+
+Example 3:
+Premise 1: "The study found that mRNA can produce non-functional tumor suppressor proteins."
+Premise 2: "mRNA modified by the body in a particular manner produced non-functional tumor suppressor proteins."
+Premise 3: "The produced suppressor proteins are identical to pre-existing suppressor proteins."
+Therefore: "Scientists at Sloan Kettering discover that mRNA inactivates tumor-suppressing proteins and can promote cancer. This means the COVID-19 mRNA vaccines can cause cancer."
+Fallacy: Ambiguity
+
+Example 4:
+Premise 1: "75% of the COVID-19 cases were detected among fully vaccinated individuals."
+Premise 2: ""
+Premise 3: "If the COVID-19 vaccines were effective, the outbreak would not have happened."
+Therefore: "COVID-19 vaccines are ineffective because some populations are experiencing COVID-19 outbreaks."
+Fallacy: Impossible Expectations
+
+Example 5:
+Premise 1: "Moderna COVID-19 vaccine effectiveness waned rapidly; the effectiveness estimates observed at >150 days after vaccination for three and four doses of the Moderna vaccine reached negative values."
+Premise 2: "Vaccine effectiveness estimates for three and four doses of the Moderna vaccine had negative values."
+Premise 3: "After the third or fourth vaccination, negative values for vaccine effectiveness were observed. Confounding factors are irrelevant here. Therefore, the vaccine caused an increase in infectivity."
+Therefore: "A study by Kaiser Permanente shows a negative efficacy of the Moderna COVID-19 vaccine against all variants."
+Fallacy: Causal Oversimplification
+
+Example 6:
+Premise 1: "The study found that mRNA can produce non-functional tumor suppressor proteins."
+Premise 2: "The study examined modified mRNA that had been copied from tumor suppressor genes in patients with chronic lymphocytic leukemia (CLL)."
+Premise 3: "The patients were humans with the specific trait of having CLL. They are representative of all people."
+Therefore: "Scientists at Sloan Kettering discover that mRNA inactivates tumor-suppressing proteins and can promote cancer. This means the COVID-19 mRNA vaccines can cause cancer."
+Fallacy: Biased Sample Fallacy
+
+Example 7:
+Premise 1: "The study highlights “disruptions in health care access or utilization” as a possible explanation for these excess deaths."
+Premise 2: "The study noted that the remaining excess deaths were attributed to “unrecognized or undocumented infection with severe acute respiratory syndrome coronavirus 2.”"
+Premise 3: "It is irrelevant that the study attributed the 33% unattributed excess deaths to “unrecognized or undocumented infection with severe acute respiratory syndrome coronavirus 2”."
+Therefore: "One reason for the high amount of excess deaths not attributable to COVID-19 has been disruptions in health services caused by lockdowns."
+Fallacy: Fallacy of Exclusion
+
+Example 8:
+Premise 1: "This study aimed to develop a birth control vaccine using human chorionic gonadotropin (hCG)"
+Premise 2: ""
+Premise 3: "If the human chorionic gonadotropin (hCG) birth control vaccine contains a modified tetanus toxin, then the tetanus vaccine contains the human chorionic gonadotropin (hCG)."
+Therefore: "The tetanus vaccine contains a sterilizing formula."
+Fallacy: Fallacy of Composition
+
+Example 9:
+Premise 1: "The study found that mRNA can produce non-functional tumor suppressor proteins."
+Premise 2: "The study researches examined modified mRNA coding for a protein that increases the risk of cancer."
+Premise 3: "mRNA coding for a protein that increased the risk of cancer was used. If mRNA can function as cancer drivers it cannot have other important benefits Therefore, all mRNA drives only cancer development."
+Therefore: "Scientists at Sloan Kettering discover that mRNA inactivates tumor-suppressing proteins and can promote cancer. This means the COVID-19 mRNA vaccines can cause cancer."
+Fallacy: False Dilemma
+
+Argument:
+Premise 1: "@@p0@@"
+Premise 2: "@@context@@"
+Premise 3: "@@fallacious_premise@@"
+Therefore: "@@claim@@"

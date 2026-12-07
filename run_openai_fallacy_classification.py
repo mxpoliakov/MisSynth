@@ -11,8 +11,10 @@ Usage:
 
 import json
 import os
+import statistics
 from pathlib import Path
 
+import numpy as np
 import openai
 import typer
 
@@ -20,6 +22,7 @@ from aggregate_predictions import DISPLAY_NAMES
 from aggregate_predictions import FULL_DATASET
 from aggregate_predictions import MODELS
 from aggregate_predictions import TEMPLATE
+from aggregate_predictions import get_bootstrap_seed_means
 from aggregate_predictions import get_macro_f1_ci
 from aggregate_predictions import get_seed_files
 from aggregate_predictions import score
@@ -51,6 +54,15 @@ def read_partial(partial_path: str) -> dict[str, dict]:
     return {get_item_key(result["data"]): result for result in results}
 
 
+def get_holm_adjusted(p_values: list[float]) -> list[float]:
+    """Holm step-down adjusted p-values, in the order given."""
+    adjusted, running = [0.0] * len(p_values), 0.0
+    for rank, i in enumerate(sorted(range(len(p_values)), key=lambda i: p_values[i])):
+        running = max(running, min(1.0, (len(p_values) - rank) * p_values[i]))
+        adjusted[i] = running
+    return adjusted
+
+
 def print_comparison(prediction_file: str, predictions_dir: str, eval_set: str) -> None:
     """Score the file and compare each seed file of FULL_DATASET with it (McNemar)."""
     reference = score(prediction_file)
@@ -62,17 +74,36 @@ def print_comparison(prediction_file: str, predictions_dir: str, eval_set: str) 
     )
     if TEMPLATE not in Path(prediction_file).name:
         return
-    print(f"Seed files of {FULL_DATASET} vs this file (fine-tuned-only / this-file-only correct, McNemar p):")
+    print(
+        f"Seed files of {FULL_DATASET} vs this file (fine-tuned-only / this-file-only correct, McNemar p, Holm over "
+        "all seeds); seed-mean accuracy difference [paired bootstrap 95% CI], p (Holm over models):"
+    )
+    tests, deltas = {}, {}
     for model in MODELS:
-        tests = []
-        for seed, path in get_seed_files(predictions_dir, model, eval_set, FULL_DATASET).items():
+        seed_files = get_seed_files(predictions_dir, model, eval_set, FULL_DATASET)
+        for seed, path in seed_files.items():
             if score(path)["ids"] != reference["ids"]:
                 message = f"{path} does not contain the same items in the same order as {prediction_file}"
                 raise ValueError(message)
-            ft_only, reference_only, p_value = get_mcnemar_test(reference["correct"], score(path)["correct"])
-            tests.append(f"s{seed} {ft_only}/{reference_only} p={p_value:.2g}")
-        if tests:
-            print(f"  {DISPLAY_NAMES[model]:<22} " + "; ".join(tests))
+            tests[model, seed] = get_mcnemar_test(reference["correct"], score(path)["correct"])
+        if seed_files:
+            resamples = get_bootstrap_seed_means(tuple(seed_files.values()))[:, 0]
+            resamples = resamples - get_bootstrap_seed_means((prediction_file,))[:, 0]
+            delta = statistics.mean(score(path)["acc"] for path in seed_files.values()) - reference["acc"]
+            p_value = min(1.0, 2 * min((resamples <= 0).mean(), (resamples >= 0).mean()))
+            deltas[model] = (delta, np.percentile(resamples, 2.5), np.percentile(resamples, 97.5), p_value)
+    holm_tests = dict(zip(tests, get_holm_adjusted([p_value for _, _, p_value in tests.values()]), strict=True))
+    holm_deltas = dict(zip(deltas, get_holm_adjusted([p_value for *_, p_value in deltas.values()]), strict=True))
+    for model, (delta, low, high, p_value) in deltas.items():
+        seeds = "; ".join(
+            f"s{seed} {ft_only}/{reference_only} p={p:.2g} (Holm {holm_tests[test_model, seed]:.2g})"
+            for (test_model, seed), (ft_only, reference_only, p) in tests.items()
+            if test_model == model
+        )
+        print(
+            f"  {DISPLAY_NAMES[model]:<22} {seeds}; Δacc {delta:+.3f} [{low:+.3f}, {high:+.3f}] p={p_value:.2g} "
+            f"(Holm {holm_deltas[model]:.2g})"
+        )
 
 
 def run_openai_fallacy_classification(
